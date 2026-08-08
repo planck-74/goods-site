@@ -1,102 +1,428 @@
 import React from 'react';
-import { getSupplier } from '../lib/tenant/supplier';
-import { Button } from '../components/ui/Button';
+import Image from 'next/image';
+import type { Metadata } from 'next';
 
-export default async function Home() {
-  const supplier = await getSupplier();
+export const metadata: Metadata = {
+  title: 'بضائع GOODS — تطبيق الجملة الأذكى في مصر',
+  description:
+    'حمل تطبيق بضائع الآن واستمتع بأسعار الجملة وخدمة التوصيل السريعة لمحلك أو مشروعك. متاح على App Store وGoogle Play.',
+  keywords: ['تطبيق بضائع', 'بيع بالجملة', 'تجارة الجملة', 'توزيع مواد غذائية', 'goods app'],
+  openGraph: {
+    title: 'بضائع GOODS — تطبيق الجملة الأذكى في مصر',
+    description: 'اشتري بالجملة بسهولة من تطبيق بضائع — أسعار مباشرة من الموردين مع توصيل سريع.',
+    images: [{ url: '/app-mockup.png', width: 1200, height: 630, alt: 'تطبيق بضائع' }],
+    locale: 'ar_EG',
+    type: 'website',
+  },
+};
 
+const APP_STORE_URL = 'https://apps.apple.com/us/app/goods/id6763575394';
+const GOOGLE_PLAY_URL =
+  'https://play.google.com/store/apps/details?id=com.planck.goodsclient';
+
+function DownloadButtons({ dark = false }: { dark?: boolean }) {
   return (
-    <div className="relative min-h-[80vh] flex flex-col justify-center overflow-hidden bg-neutral-50/50 dark:bg-neutral-950/50">
-      {/* Decorative gradient blur elements */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-1/4 right-1/4 w-80 h-80 sm:w-96 sm:h-96 bg-brand-red/10 dark:bg-brand-red/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 left-1/4 w-80 h-80 sm:w-96 sm:h-96 bg-brand-lime/10 dark:bg-brand-lime/5 rounded-full blur-3xl" />
-      </div>
+    <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+      <a
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        id="download-appstore"
+        className="inline-flex items-center gap-3 rounded-2xl font-bold transition-all px-6 py-4 bg-white text-black hover:bg-neutral-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-white/20 shadow-lg"
+      >
+        <Image
+          src="/apple-logo.png"
+          alt="App Store Logo"
+          width={28}
+          height={28}
+          className="w-7 h-7 object-contain flex-shrink-0"
+        />
+        <span>
+          <span className="block text-[10px] uppercase tracking-widest text-neutral-500 leading-none mb-0.5">تحميل من</span>
+          <span className="block font-extrabold leading-none">App Store</span>
+        </span>
+      </a>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 flex flex-col items-center text-center">
-        
-        {/* Supplier Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-red/5 border border-brand-red/10 text-brand-red text-xs font-bold mb-8 animate-fade-in">
-          <span className="w-2 h-2 rounded-full bg-brand-red animate-pulse" />
-          مرحبًا بكم في {supplier.businessName}
+      <a
+        href={GOOGLE_PLAY_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        id="download-googleplay"
+        className={`inline-flex items-center gap-3 rounded-2xl font-bold transition-all px-6 py-4 shadow-lg hover:-translate-y-1 ${dark
+          ? 'bg-neutral-900 text-white border border-white/10 hover:bg-neutral-800 hover:shadow-xl'
+          : 'bg-white/10 border border-white/20 text-white hover:bg-white/20 hover:shadow-xl hover:shadow-white/10 backdrop-blur-sm'
+          }`}
+      >
+        <Image
+          src="/google-play.png"
+          alt="Google Play Logo"
+          width={28}
+          height={28}
+          className="w-7 h-7 object-contain flex-shrink-0"
+        />
+        <span>
+          <span className="block text-[10px] uppercase tracking-widest text-white/60 leading-none mb-0.5">تحميل من</span>
+          <span className="block font-extrabold leading-none">Google Play</span>
+        </span>
+      </a>
+    </div>
+  );
+}
+
+const features = [
+  {
+    icon: '🛒',
+    title: 'كتالوج كامل بالجملة',
+    desc: 'تصفح آلاف المنتجات من موردين موثوقين — مواد غذائية، تموينية، ومنتجات يومية بأسعار الجملة مباشرة.',
+  },
+  {
+    icon: '💰',
+    title: 'أسعار مباشرة من المورد',
+    desc: 'لا وسطاء ولا تكاليف خفية. الأسعار مباشرة من المورد لضمان أفضل هامش ربح لمشروعك.',
+  },
+  {
+    icon: '🚚',
+    title: 'توصيل سريع لبابك',
+    desc: 'اطلب وانت في المحل أو البيت — نوصل الطلب في أسرع وقت ممكن لمنطقتك.',
+  },
+  {
+    icon: '📱',
+    title: 'تجربة سهلة وبسيطة',
+    desc: 'واجهة عربية بسيطة مصممة للتاجر المصري — اطلب بنقرات قليلة وتابع طلبك في الوقت الفعلي.',
+  },
+];
+
+const steps = [
+  {
+    num: '١',
+    title: 'حمل التطبيق',
+    desc: 'متاح مجانًا على App Store وGoogle Play',
+  },
+  {
+    num: '٢',
+    title: 'تصفح واختار',
+    desc: 'ابحث عن المنتجات اللي محتاجها وأضفها للعربة',
+  },
+  {
+    num: '٣',
+    title: 'استلم طلبك',
+    desc: 'ادفع بسهولة وانتظر التوصيل على بابك',
+  },
+];
+
+const stats = [
+
+  { value: '+5', label: 'محافظة' },
+  { value: '+10K', label: 'طلب مكتمل' },
+  { value: '٢٤/٧', label: 'دعم متواصل' },
+];
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-[#0d0d0d]" dir="rtl">
+
+      {/* ══ HERO ══ */}
+      <section className="hero-gradient hero-mesh relative min-h-screen flex flex-col items-center justify-center px-4 py-20 overflow-hidden">
+
+        {/* Decorative blur orbs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 -right-32 w-96 h-96 rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(190,30,19,0.25) 0%, transparent 70%)' }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 -left-20 w-72 h-72 rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(118,217,45,0.08) 0%, transparent 70%)' }}
+        />
+
+        {/* Badge */}
+        <div className="animate-fade-in mb-8">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-red/40 bg-brand-red/10 text-brand-red-light text-sm font-bold">
+            <span className="inline-block w-2 h-2 rounded-full bg-brand-lime animate-pulse" />
+            متاح الآن على iOS &amp; Android
+          </span>
         </div>
 
-        {/* Hero Headline */}
-        <h1 className="text-4xl sm:text-6xl font-black text-foreground tracking-tight max-w-4xl leading-tight sm:leading-none mb-6">
-          طلب بضائع الجملة أصبح <span className="text-brand-red">أسهل</span> و<span className="text-brand-lime">أسرع</span>
+        {/* App Logo */}
+        <div className="animate-scale-up mb-6">
+          <div className="w-24 h-24 relative rounded-3xl overflow-hidden shadow-2xl animate-pulse-glow mx-auto border border-white/10">
+            <Image
+              src="/app_icon.png"
+              alt="شعار تطبيق بضائع"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+        </div>
+
+        {/* Headline */}
+        <h1 className="animate-slide-up text-center text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight max-w-2xl mx-auto mb-4">
+          أطلب بضاعتك دلوقتى{' '}
+          <span
+            className="block"
+            style={{
+              background: 'linear-gradient(90deg, #BE1E13 0%, #e5483d 50%, #DAA520 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            أسرع أسهل أوفر          </span>
         </h1>
-        
+
         {/* Sub-headline */}
-        <p className="text-lg sm:text-xl text-neutral-500 max-w-2xl leading-relaxed mb-10">
-          تسوّق الآن مباشرة من {supplier.businessName}، شريكك الموثوق في {supplier.category}. نوفر منتجاتك المفضلة بأسعار الجملة التنافسية وبأقل حد أدنى للطلب.
+        <p
+          className="animate-slide-up text-center text-white/60 text-lg max-w-xl mx-auto mb-10 leading-relaxed"
+          style={{ animationDelay: '0.1s' }}
+        >
+          اطلب منتجاتك دلوقتى من على بضائع — بأسعار تنافسية وتوصيل سريع لمحلك أو مشروعك.
         </p>
 
-        {/* Search / CTA Card */}
-        <div className="w-full max-w-2xl bg-card border border-border shadow-xl rounded-2xl p-4 sm:p-6 mb-12 animate-slide-up">
-          <form action="/search" method="GET" className="flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
-              <input
-                type="text"
-                name="q"
-                placeholder="ابحث عن المواد الغذائية، المنظفات، أو الماركات..."
-                className="w-full bg-neutral-50 dark:bg-neutral-900 border border-border focus:border-brand-red focus:ring-1 focus:ring-brand-red rounded-xl py-3.5 pl-4 pr-11 text-sm text-foreground placeholder-neutral-400 focus:outline-none transition-all"
-              />
-              <svg className="absolute right-4 top-4 w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-            <Button type="submit" size="lg" className="w-full sm:w-auto">
-              بحث في المنتجات
-            </Button>
-          </form>
+        {/* CTA Buttons */}
+        <div className="animate-slide-up mb-16" style={{ animationDelay: '0.2s' }}>
+          <DownloadButtons />
         </div>
 
-        {/* Dynamic Trust Badges Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl">
-          
-          <div className="bg-card border border-border rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-brand-red/5 flex items-center justify-center mx-auto mb-3">
-              <svg className="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h3 className="text-xs text-neutral-400 font-bold mb-1">الحد الأدنى للطلب</h3>
-            <p className="text-sm font-black text-foreground font-mono">{supplier.orderMinimum} ج.م</p>
-          </div>
+        {/* Real App Screens Showcase */}
+        <div className="relative w-full max-w-6xl mx-auto my-12">
+          {/* Ambient Glow */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 scale-95 blur-3xl rounded-full opacity-50 pointer-events-none"
+            style={{ background: 'radial-gradient(ellipse, rgba(190,30,19,0.35) 0%, transparent 70%)' }}
+          />
 
-          <div className="bg-card border border-border rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-brand-lime/10 flex items-center justify-center mx-auto mb-3">
-              <svg className="w-6 h-6 text-brand-lime-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              </svg>
+          {/* Desktop & Tablet Mockup Grid */}
+          <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 px-2">
+            {/* Screen 1: Home / Suppliers */}
+            <div className="flex flex-col items-center group">
+              <div className="relative w-full aspect-[9/19.5] rounded-[2.5rem] border-[6px] border-neutral-800 bg-neutral-900 shadow-2xl overflow-hidden group-hover:-translate-y-2 transition-transform duration-300">
+                <Image
+                  src="/screen-home.jpg"
+                  alt="شاشة التجار والموردين في تطبيق بضائع"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <span className="mt-3 text-xs font-bold text-white/70 group-hover:text-brand-red-light transition-colors">
+                اختيار المورد المناسب
+              </span>
             </div>
-            <h3 className="text-xs text-neutral-400 font-bold mb-1">تغطية واسعة في</h3>
-            <p className="text-sm font-black text-foreground truncate">{supplier.government}</p>
-          </div>
 
-          <div className="bg-card border border-border rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-brand-gold/10 flex items-center justify-center mx-auto mb-3">
-              <svg className="w-6 h-6 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+            {/* Screen 2: Products & Catalog */}
+            <div className="flex flex-col items-center group md:mt-6">
+              <div className="relative w-full aspect-[9/19.5] rounded-[2.5rem] border-[6px] border-neutral-800 bg-neutral-900 shadow-2xl overflow-hidden group-hover:-translate-y-2 transition-transform duration-300">
+                <Image
+                  src="/screen-products.jpg"
+                  alt="شاشة تصفح المنتجات والأسعار في تطبيق بضائع"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <span className="mt-3 text-xs font-bold text-white/70 group-hover:text-brand-red-light transition-colors">
+                كتالوج المنتجات والترند
+              </span>
             </div>
-            <h3 className="text-xs text-neutral-400 font-bold mb-1">طريقة الدفع</h3>
-            <p className="text-sm font-black text-foreground">نقداً عند الاستلام</p>
-          </div>
 
-          <div className="bg-card border border-border rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center mx-auto mb-3">
-              <svg className="w-6 h-6 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+            {/* Screen 3: Cart & Order calculation */}
+            <div className="flex flex-col items-center group">
+              <div className="relative w-full aspect-[9/19.5] rounded-[2.5rem] border-[6px] border-neutral-800 bg-neutral-900 shadow-2xl overflow-hidden group-hover:-translate-y-2 transition-transform duration-300">
+                <Image
+                  src="/screen-cart.jpg"
+                  alt="شاشة عربة التسوق وتفاصيل الطلب في تطبيق بضائع"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <span className="mt-3 text-xs font-bold text-white/70 group-hover:text-brand-red-light transition-colors">
+                عربة التسوق وحساب التكلفة
+              </span>
             </div>
-            <h3 className="text-xs text-neutral-400 font-bold mb-1">النشاط التجاري</h3>
-            <p className="text-sm font-black text-foreground truncate">{supplier.category}</p>
-          </div>
 
+            {/* Screen 4: Profile & Account */}
+            <div className="flex flex-col items-center group md:mt-6">
+              <div className="relative w-full aspect-[9/19.5] rounded-[2.5rem] border-[6px] border-neutral-800 bg-neutral-900 shadow-2xl overflow-hidden group-hover:-translate-y-2 transition-transform duration-300">
+                <Image
+                  src="/screen-profile.jpg"
+                  alt="شاشة حساب التاجر وإدارة البيانات في تطبيق بضائع"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <span className="mt-3 text-xs font-bold text-white/70 group-hover:text-brand-red-light transition-colors">
+                إدارة الحساب والتواصل
+              </span>
+            </div>
+          </div>
         </div>
 
-      </div>
+        {/* Scroll hint */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 text-xs">
+          <span>تمرر للأسفل</span>
+          <div className="w-0.5 h-8 bg-gradient-to-b from-white/30 to-transparent rounded-full" />
+        </div>
+      </section>
+
+      {/* ══ FEATURES ══ */}
+      <section id="features" className="bg-[#0d0d0d] py-24 px-4">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="text-brand-red text-sm font-bold uppercase tracking-widest mb-3 block">لماذا بضائع؟</span>
+            <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">كل اللي محتاجه لمشروعك</h2>
+            <p className="text-white/50 max-w-md mx-auto">صممنا التطبيق بشكل خاص للتاجر المصري — سهل، سريع، وبأسعار حقيقية.</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {features.map((f, i) => (
+              <div key={i} className="feature-card rounded-3xl p-8 flex gap-5 items-start">
+                <div
+                  className="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl"
+                  style={{ background: 'rgba(190,30,19,0.12)', border: '1px solid rgba(190,30,19,0.2)' }}
+                >
+                  {f.icon}
+                </div>
+                <div>
+                  <h3 className="text-white font-black text-lg mb-2">{f.title}</h3>
+                  <p className="text-white/50 text-sm leading-relaxed">{f.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Divider */}
+      <div className="section-divider" />
+
+      {/* ══ HOW IT WORKS ══ */}
+      <section id="how-it-works" className="bg-[#0a0a0a] py-24 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="text-brand-lime text-sm font-bold uppercase tracking-widest mb-3 block">ازاي بيشتغل؟</span>
+            <h2 className="text-3xl sm:text-4xl font-black text-white">٣ خطوات بس وتطلب بضائعك</h2>
+          </div>
+
+          <div className="relative flex flex-col md:flex-row gap-8 md:gap-0">
+            {/* Connector line on desktop */}
+            <div
+              aria-hidden="true"
+              className="hidden md:block absolute top-14 right-[calc(33%+2rem)] left-[calc(33%+2rem)] h-0.5"
+              style={{ background: 'linear-gradient(90deg, rgba(190,30,19,0.6), rgba(118,217,45,0.4))' }}
+            />
+
+            {steps.map((step, i) => (
+              <div key={i} className="flex-1 flex flex-col items-center text-center px-4">
+                <div
+                  className="w-28 h-28 rounded-full flex items-center justify-center text-4xl font-black text-white mb-6 shadow-xl shadow-brand-red/20 relative z-10"
+                  style={{
+                    background: i === 1
+                      ? 'linear-gradient(135deg, #BE1E13 0%, #9c180f 100%)'
+                      : 'rgba(190,30,19,0.12)',
+                    border: '2px solid rgba(190,30,19,0.4)',
+                  }}
+                >
+                  {step.num}
+                </div>
+                <h3 className="text-white font-black text-xl mb-2">{step.title}</h3>
+                <p className="text-white/50 text-sm leading-relaxed max-w-[200px]">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Divider */}
+      <div className="section-divider" />
+
+      {/* ══ STATS ══ */}
+      <section id="stats" className="bg-[#0d0d0d] py-20 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">أرقام بتتكلم عن نفسها</h2>
+            <p className="text-white/40 text-sm">تطبيق بضائع يخدم التجار في كل مكان</p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {stats.map((s, i) => (
+              <div key={i} className="stat-card p-6 text-center">
+                <div
+                  className="text-4xl sm:text-5xl font-black mb-2"
+                  style={{
+                    background: 'linear-gradient(135deg, #e5483d 0%, #DAA520 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >
+                  {s.value}
+                </div>
+                <div className="text-white/60 text-sm font-medium">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ FINAL CTA ══ */}
+      <section
+        id="download"
+        className="relative py-28 px-4 overflow-hidden"
+        style={{ background: 'linear-gradient(135deg, #1a0604 0%, #0d0d0d 100%)' }}
+      >
+        {/* Glow */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div
+            className="w-[600px] h-[300px] rounded-full blur-3xl opacity-30"
+            style={{ background: 'radial-gradient(ellipse, #BE1E13 0%, transparent 70%)' }}
+          />
+        </div>
+
+        <div className="relative max-w-xl mx-auto text-center">
+          <div className="w-20 h-20 relative rounded-3xl overflow-hidden mx-auto mb-6 shadow-2xl animate-pulse-glow border border-white/10">
+            <Image
+              src="/app_icon.png"
+              alt="شعار تطبيق بضائع"
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl font-black text-white mb-4 leading-tight">
+            ابدأ اطلب بالجملة{' '}
+            <span style={{ color: '#e5483d' }}>دلوقتي</span>
+          </h2>
+          <p className="text-white/50 mb-10 leading-relaxed">
+            انضم لآلاف العملاء اللي بيوفروا وقتهم وفلوسهم مع تطبيق بضائع
+          </p>
+
+          <DownloadButtons />
+
+          <p className="mt-8 text-white/25 text-xs">
+            التطبيق مجاني تمامًا · iOS 14+ · Android 8+
+          </p>
+        </div>
+      </section>
+
+      {/* ══ FOOTER ══ */}
+      <footer className="bg-black py-8 px-4 border-t border-white/5">
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span className="text-2xl font-black text-white">
+            بضائع<span className="text-brand-lime">.</span>
+          </span>
+          <p className="text-white/30 text-xs">© {new Date().getFullYear()} بضائع · جميع الحقوق محفوظة</p>
+          <div className="flex gap-6 text-white/30 text-xs">
+            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">App Store</a>
+            <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Google Play</a>
+          </div>
+        </div>
+      </footer>
+
     </div>
   );
 }

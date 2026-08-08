@@ -41,27 +41,7 @@ export function Footer({ supplier }: FooterProps) {
             </div>
           </div>
 
-          {/* Delivery & Coverage */}
-          <div>
-            <h3 className="text-white text-md font-bold mb-4">التغطية والتوصل</h3>
-            <div className="flex items-center gap-2 mb-3 bg-neutral-800/50 p-3 rounded-xl border border-neutral-700/30">
-              <svg className="w-6 h-6 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div>
-                <p className="text-xs text-neutral-400">الحد الأدنى للطلب</p>
-                <p className="text-sm font-black text-brand-gold font-mono">{supplier.orderMinimum} جنيه مصري</p>
-              </div>
-            </div>
-            <p className="text-xs text-neutral-400 mb-2">مناطق التغطية النشطة:</p>
-            <div className="flex flex-wrap gap-1.5">
-              {supplier.coverageAreas.map((area, idx) => (
-                <span key={idx} className="bg-neutral-800 text-neutral-300 text-xs px-2.5 py-1 rounded-lg">
-                  {area}
-                </span>
-              ))}
-            </div>
-          </div>
+
 
           {/* Quick Links */}
           <div>

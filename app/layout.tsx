@@ -4,8 +4,7 @@ import { Cairo, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { getSupplier } from '../lib/tenant/supplier';
 import { CartProvider } from '../lib/context/CartContext';
-import Navbar from '../components/layout/Navbar';
-import Footer from '../components/layout/Footer';
+
 
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
@@ -90,13 +89,11 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-neutral-50 dark:bg-neutral-950 text-foreground transition-colors duration-250">
+      <body className="min-h-full flex flex-col bg-neutral-50 text-foreground transition-colors duration-250">
         <CartProvider>
-          <Navbar />
           <main className="flex-grow">
             {children}
           </main>
-          <Footer supplier={supplier} />
         </CartProvider>
       </body>
     </html>

@@ -12,7 +12,27 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+// Helper function to check if firebase config has minimum required fields
+function getFirebaseApp() {
+  const existingApps = getApps();
+  if (existingApps.length > 0) {
+    return existingApps[0];
+  }
+
+  // Provide fallback empty string values so initializeApp won't fail unexpectedly if env vars are missing during build/dev
+  const config = {
+    apiKey: firebaseConfig.apiKey || 'demo-key',
+    authDomain: firebaseConfig.authDomain || 'demo-app.firebaseapp.com',
+    projectId: firebaseConfig.projectId || 'demo-app',
+    storageBucket: firebaseConfig.storageBucket || 'demo-app.appspot.com',
+    messagingSenderId: firebaseConfig.messagingSenderId || '123456789',
+    appId: firebaseConfig.appId || '1:123456789:web:123456789',
+  };
+
+  return initializeApp(config);
+}
+
+const app = getFirebaseApp();
 const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);

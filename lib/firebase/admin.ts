@@ -26,9 +26,11 @@ if (!admin.apps.length) {
       databaseURL: `https://${projectId}-default-rtdb.europe-west1.firebasedatabase.app`,
     });
   } else {
-    // If running in development without full service account credentials,
-    // print a warning instead of crashing on module load.
-    console.warn('Firebase Admin SDK environment variables are missing.');
+    // Initialize default/placeholder app so admin.firestore() and admin.auth() won't throw on import when env variables are not yet populated
+    console.warn('Firebase Admin SDK environment variables are missing. Initializing with default app options.');
+    admin.initializeApp({
+      projectId: projectId || 'demo-app',
+    });
   }
 }
 

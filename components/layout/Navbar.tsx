@@ -2,27 +2,17 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { auth } from '../../lib/firebase/client';
 import CartBadge from './CartBadge';
 
 export function Navbar() {
   const [user, setUser] = useState<any>(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const router = useRouter();
 
   useEffect(() => {
     return auth.onAuthStateChanged((u) => {
       setUser(u);
     });
   }, []);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-    }
-  };
 
   return (
     <header className="sticky top-0 z-50 w-full glassmorphism border-b border-border shadow-sm">
@@ -37,33 +27,8 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Search bar */}
-          <form onSubmit={handleSearch} className="flex-1 max-w-md relative hidden sm:block">
-            <div className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="ابحث عن منتجات، علامات تجارية..."
-                className="w-full bg-neutral-100 dark:bg-neutral-800 border border-transparent focus:border-brand-red rounded-xl py-2 pl-4 pr-10 text-sm text-foreground placeholder-neutral-400 focus:outline-none transition-all"
-              />
-              <button type="submit" className="absolute left-3 top-2.5 text-neutral-400 hover:text-brand-red transition-colors">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </button>
-            </div>
-          </form>
-
           {/* Nav items */}
           <div className="flex items-center gap-4">
-            {/* Mobile search button */}
-            <Link href="/search" className="sm:hidden p-2 text-foreground hover:text-brand-red transition-colors">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </Link>
-
             {/* Cart Link */}
             <Link href="/cart" className="relative p-2 text-foreground hover:text-brand-red transition-colors">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,7 +39,7 @@ export function Navbar() {
 
             {/* User Profile / Login */}
             {user ? (
-              <Link href="/profile" className="flex items-center gap-2 border border-border bg-card hover:bg-neutral-light dark:hover:bg-neutral-dark rounded-xl px-3 py-1.5 transition-all">
+              <Link href="/profile" className="flex items-center gap-2 border border-border bg-card hover:bg-neutral-light rounded-xl px-3 py-1.5 transition-all">
                 <div className="w-6 h-6 bg-brand-red rounded-full flex items-center justify-center text-white text-xs font-bold font-mono">
                   {user.phoneNumber?.slice(-2) || 'ب'}
                 </div>
