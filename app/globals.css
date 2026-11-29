@@ -191,3 +191,29 @@ body {
 .stat-card:hover {
   transform: scale(1.03);
 }
+
+/* ===== Accessibility: Respect reduced-motion preference ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-slide-in-right,
+  .animate-slide-in-left,
+  .animate-count-up,
+  .shimmer-btn {
+    animation: none !important;
+  }
+  .feature-card:hover {
+    transform: none;
+  }
+  .stat-card:hover {
+    transform: none;
+  }
+}

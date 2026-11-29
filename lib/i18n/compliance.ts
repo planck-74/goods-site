@@ -17,12 +17,13 @@ export const BUSINESS_INFO = {
     ar: 'مدينة نصر، القاهرة، مصر',
     en: 'Nasr City, Cairo, Egypt',
   },
+  // TODO(owner): Consider migrating to a custom domain email (e.g., support@goodseg.com)
   email: 'goodsforexchange@gmail.com',
   phone: '+20 100 565 0512',
   phoneHref: 'tel:+201005650512',
   whatsappHref: 'https://wa.me/201005650512',
   website: 'https://www.goodseg.com',
-  appStoreUrl: 'https://apps.apple.com/us/app/goods/id6763575394',
+  appStoreUrl: 'https://apps.apple.com/app/id6763575394',
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.planck.goodsclient',
   lastUpdated: {
     ar: 'نوفمبر ٢٠٢٦',
@@ -42,6 +43,7 @@ export const COMPLIANCE_NAV_LINKS: NavLinkItem[] = [
   { href: '/privacy-policy', label: { ar: 'سياسة الخصوصية', en: 'Privacy Policy' } },
   { href: '/terms', label: { ar: 'شروط الخدمة', en: 'Terms of Service' } },
   { href: '/whatsapp-policy', label: { ar: 'سياسة واتساب', en: 'WhatsApp Policy' } },
+  { href: '/delete-account', label: { ar: 'حذف الحساب', en: 'Delete Account' } },
 ];
 
 export interface PolicySection {
@@ -244,7 +246,7 @@ export const PRIVACY_CONTENT: Record<Locale, PageContent> = {
         heading: '٦. حقوق المستخدم وطلبات حذف البيانات',
         paragraphs: [
           'يحق لك طلب الوصول إلى بياناتك الشخصية المسجلة لدينا، أو طلب تصحيحها، أو طلب حذف حسابك وبياناتك الشخصية (مع مراعاة أي التزامات قانونية أو سجلات معاملات يتطلب القانون الاحتفاظ بها).',
-          'لتقديم طلب تعديل أو حذف البيانات، يرجى التواصل معنا عبر البريد الإلكتروني أو الهاتف الموضحين أدناه مع ذكر رقم الهاتف المسجل في الحساب.',
+          'لتقديم طلب حذف الحساب، يمكنك زيارة صفحة حذف الحساب (/delete-account) أو التواصل معنا عبر البريد الإلكتروني أو الهاتف الموضحين أدناه مع ذكر رقم الهاتف المسجل في الحساب.',
         ],
       },
       {
@@ -327,7 +329,7 @@ export const PRIVACY_CONTENT: Record<Locale, PageContent> = {
         heading: '6. User Rights and Data Deletion Requests',
         paragraphs: [
           'You have the right to request access to, correction of, or deletion of your personal data held by GOODS, subject to any legal or transactional record-keeping obligations.',
-          'To request account or data deletion, please contact us using the details below and include the phone number associated with your account.',
+          'To request account or data deletion, please visit our Delete Account page (/delete-account) or contact us using the details below and include the phone number associated with your account.',
         ],
       },
       {
