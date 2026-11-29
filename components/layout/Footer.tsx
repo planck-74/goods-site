@@ -63,8 +63,28 @@ export function Footer({ supplier }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/checkout" className="hover:text-white transition-colors">
-                  تسجيل الدخول / الدفع
+                <Link href="/about" className="hover:text-white transition-colors">
+                  من نحن
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  تواصل معنا
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                  سياسة الخصوصية
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-white transition-colors">
+                  شروط الخدمة
+                </Link>
+              </li>
+              <li>
+                <Link href="/whatsapp-policy" className="hover:text-white transition-colors">
+                  سياسة التواصل عبر واتساب
                 </Link>
               </li>
             </ul>

@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: `اشترِ منتجات ${supplier.category} بالجملة مباشرة من ${supplier.businessName}. خدمة توصيل سريعة وأفضل الأسعار التجارية في مناطق: ${supplier.coverageAreas.join('، ')}.`,
     keywords: [supplier.businessName, supplier.category, 'بيع بالجملة', 'توزيع مواد غذائية', 'بضائع مصر', 'تجارة الجملة'],
-    metadataBase: new URL('https://goods-for-exchange.web.app'), // fallback production domain
+    metadataBase: new URL('https://www.goodseg.com'),
     openGraph: {
       title: `${supplier.businessName} - تجارة الجملة`,
       description: `اشترِ منتجات ${supplier.category} بالجملة مباشرة من ${supplier.businessName}.`,
